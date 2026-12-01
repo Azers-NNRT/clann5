@@ -1,0 +1,203 @@
+html, body {
+    height: 100%;
+    font-family: "Sora", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+h1, h2, h3, h4,h5, h6 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+img {
+    max-width: 100%;
+}
+
+.border_red {
+    border: 1px solid red;
+}
+
+.wrapper {
+    max-width: 1141px;
+    margin:  0px auto;
+}
+.main-section {
+    background-color: #F2F7FF;
+    border-radius: 32px;
+}
+.main-section header {
+    margin: 32px 36px;
+    display: flex;
+    justify-content: space-between;
+}
+.header-logo {
+    position: relative;
+    display: inline-block;
+}
+.header-logo img {
+    position: absolute;
+    right: -46px;
+    top: -18px;
+}
+.header-logo h1 {
+    margin-top: 9px;
+    font-weight: bold;
+    font-size: 32px;
+    background: linear-gradient(
+            to right bottom,
+            #3a8ef6,
+            #2f7ffd,
+            #3b6eff,
+            #5358ff,
+            #6f3afa
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+
+.appointment {
+    padding: 70px 25px 90px;
+    background: #f8f9fb;
+}
+
+.appointment-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.appointment-subtitle {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #20b9aa;
+    margin-bottom: 15px;
+}
+
+.appointment-card {
+    position: relative;
+    background: linear-gradient(160deg, #1175e8, #5197f0);
+    border-radius: 28px;
+    padding: 65px 40px;
+}
+
+.appointment-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.appointment-text {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #dceaff;
+}
+
+.appointment-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #287fe5;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.appointment-button img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) saturate(100%) invert(43%) sepia(90%) saturate(1200%) hue-rotate(187deg);
+}
+
+.appointment-button:hover {
+    transform: translateY(-3px);
+    background: #edf5ff;
+}
+
+.appointment-plus-one,
+.appointment-plus-two,
+.appointment-plus-three,
+.appointment-plus-four,
+.appointment-plus-five,
+.appointment-plus-six {
+    position: absolute;
+    pointer-events: none;
+}
+
+.appointment-plus-one {
+    width: 45px;
+    top: -30px;
+    left: 5%;
+}
+
+.appointment-plus-two {
+    width: 12px;
+    top: -20px;
+    right: 12%;
+}
+
+.appointment-plus-three {
+    width: 18px;
+    top: 14%;
+    right: -25px;
+}
+
+.appointment-plus-four {
+    width: 42px;
+    bottom: -20px;
+    right: 6%;
+}
+
+.appointment-plus-five {
+    width: 22px;
+    bottom: -30px;
+    left: 20%;
+}
+
+.appointment-plus-six {
+    width: 14px;
+    top: 65%;
+    left: -25px;
+}
+
+@media (max-width: 768px) {
+    .appointment {
+        padding: 60px 30px;
+    }
+
+    .appointment-card {
+        padding: 40px 20px;
+    }
+
+    .appointment-title {
+        font-size: 23px;
+    }
+
+    .appointment-text {
+        font-size: 12px;
+    }
+
+    .appointment-button {
+        font-size: 12px;
+        padding: 12px 20px;
+    }
+}
