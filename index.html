@@ -1,113 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Doctor - Landing Page</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-    body { background: #f4f7fc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 40px 20px; }
-    .card { background: linear-gradient(135deg, #f8faff, #eef4ff); width: 100%; max-width: 1100px; border-radius: 24px; padding: 35px 60px 70px; box-shadow: 0 20px 50px rgba(45,91,255,0.08); position: relative; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 45px; }
-    .logo { font-size: 24px; font-weight: 700; color: #4172ff; text-decoration: none; display: flex; align-items: center; gap: 4px; }
-    .logo span { width: 18px; height: 18px; background: #38c9a8; color: #fff; border-radius: 50%; font-size: 13px; display: inline-flex; justify-content: center; align-items: center; margin-top: -12px; }
-    nav { display: flex; gap: 35px; }
-    nav a { text-decoration: none; color: #8a94a6; font-size: 14px; font-weight: 500; }
-    nav a.active, nav a:hover { color: #4172ff; }
-    .btn { background: linear-gradient(90deg, #567dff, #4169ff); color: #fff; padding: 12px 26px; border-radius: 50px; font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 10px 20px rgba(65,105,255,0.25); transition: 0.2s; }
-    .btn:hover { transform: translateY(-2px); }
-    .hero { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: 35px; }
-    .hero-text { flex: 1; max-width: 480px; }
-    .sub { color: #38c9a8; font-size: 15px; font-weight: 600; display: block; margin-bottom: 10px; }
-    h1 { font-size: 42px; line-height: 1.2; color: #151c2c; font-weight: 700; margin-bottom: 18px; }
-    .desc { color: #8a94a6; font-size: 14px; line-height: 1.7; margin-bottom: 30px; }
-    .hero-art { flex: 1; display: flex; justify-content: center; align-items: center; }
-    .hero-art img { width: 100%; max-width: 390px; height: auto; mix-blend-mode: multiply; }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 840px; margin: 0 auto -105px; position: relative; z-index: 10; }
-    .f-card { background: linear-gradient(135deg, #4f85ff, #366ef7); border-radius: 14px; padding: 18px 22px; color: #fff; display: flex; align-items: center; gap: 15px; box-shadow: 0 12px 24px rgba(54,110,247,0.25); }
-    .f-icon { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.6); display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
-    .f-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-    .f-card p { font-size: 11px; color: rgba(255,255,255,0.85); line-height: 1.4; }
-    @media (max-width: 900px) { .hero { flex-direction: column; text-align: center; } .features { grid-template-columns: 1fr; margin-bottom: 0; } nav { display: none; } }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9fbfc">
+  <meta name="description" content="Meet Dr. Matthew Anderson, explore six medical practices and plan an in-person or virtual visit.">
+  <title>Doctor+ | Dr. Matthew Anderson</title>
+  <link rel="icon" href="static/images/flaticon.ico">
+  <link rel="stylesheet" href="static/styles/styles.css">
+  <link rel="preload" href="static/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="static/scripts/main.js" defer></script>
 </head>
 <body>
-  <div class="card">
-    <header>
-      <a href="#" class="logo">Doctor <span>+</span></a>
-      <nav>
-        <a href="#" class="active">Home</a>
-        <a href="#">About</a>
-        <a href="#">Services</a>
-        <a href="#">Contact</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.5a8.5 8.5 0 1 1 16.2-4z"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.6V12l3.8 2.3"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M21 11v1a9 9 0 1 1-5.3-8.2"/><path d="m21 4-9 9-3-3"/></symbol>
+      <symbol id="icon-medical" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M10.5 7.8h3v2.7h2.7v3h-2.7v2.7h-3v-2.7H7.8v-3h2.7z"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8z"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24"><path d="m5 14 7-7 7 7"/></symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="5"/><path d="m10 9 5 3-5 3z"/></symbol>
+      <symbol id="icon-facebook" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="4"/><path d="M11.5 21v-8.2H9v-3h2.5V8c0-2.4 1.3-3.9 3.6-3.9h2v2.8h-1.4c-.9 0-1.2.5-1.2 1.3v1.6h2.6l-.4 3h-2.2V21"/></symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M21.5 11.7a9.5 9.5 0 0 1-14 8.4L2.8 21.5l1.4-4.6A9.5 9.5 0 1 1 21.5 11.7Z"/><path d="m8.4 7 1.1 2.4-.8.8c1.1 2 2.4 3.3 4.6 4.2l.8-1.2 2.5 1c-.1 1.8-1.3 2.5-2.6 2.1-3.8-1.2-6.2-3.4-7.2-6.7-.3-1.1.2-2.2 1.6-2.6Z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Doctor+ home"><span class="brand-word">Doctor</span><img src="static/images/logo.svg" width="62" height="62" alt=""></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" hidden>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <a href="#" class="btn">💬 Book Now</a>
-    </header>
+      <a class="button header-book" href="#appointment" data-book><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book Now</span></a>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div class="hero-text">
-        <span class="sub">Dr. Matthew Anderson</span>
-        <h1>A dedicated doctor you can trust</h1>
-        <p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Elementum eget vel, nunc nulla feugiat. Metus ut.</p>
-        <a href="#" class="btn">💬 Book an appointment</a>
+  <main id="main">
+    <section class="hero container split" aria-labelledby="hero-title">
+      <div class="copy">
+        <p class="eyebrow">Dr. Matthew Anderson</p>
+        <h1 id="hero-title">A dedicated doctor<br>you can trust</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Elementum eget vel, nunc nulla feugiat. Metus ut.</p>
+        <a class="button" href="#appointment" data-book><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an appointment</span></a>
       </div>
-
-      <div class="hero-art">
-      <img src="static/images/Doctors.png" alt="Doctors">
-
-      </div>
-    </section>
-
-    <section class="features">
-      <div class="f-card">
-        <div class="f-icon">🕒</div>
-        <div><h4>24 hour service</h4><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
-      </div>
-      <div class="f-card">
-        <div class="f-icon">✓</div>
-        <div><h4>8 years of experience</h4><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
-      </div>
-      <div class="f-card">
-        <div class="f-icon">+</div>
-        <div><h4>High quality care</h4><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
-      </div>
-    </section>
-
-    <section class="appointment" id="appointment">
-      <div class="wrapper appointment-container">
-
-        <span class="appointment-subtitle">
-            Book an appointment
-        </span>
-
-        <div class="appointment-card">
-
-          <img class="appointment-plus-one" src="./static/images/plus 3.png" alt="">
-          <img class="appointment-plus-two" src="./static/images/plus.png" alt="">
-          <img class="appointment-plus-three" src="./static/images/plus.png" alt="">
-          <img class="appointment-plus-four" src="./static/images/plus 2.png" alt="">
-          <img class="appointment-plus-five" src="./static/images/plus.png" alt="">
-          <img class="appointment-plus-six" src="./static/images/plus.png" alt="">
-
-          <h2 class="appointment-title">
-            Schedule a virtual or presential appointment today
-          </h2>
-
-          <p class="appointment-text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Egestas egestas viverra turpis habitant eu sociis fermentum felis.
-          </p>
-
-          <a class="appointment-button" href="#">
-            <img src="./static/images/message-circle.svg" alt="">
-            <span>Book an appointment</span>
-          </a>
-
+      <div class="hero-art orbit-scene" data-orbit>
+        <img class="hero-portrait" src="static/images/medical-team.webp" width="474" height="474" fetchpriority="high" alt="Two illustrated doctors against a blue circle">
+        <div class="orbit-track" aria-hidden="true">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:10.5%; --x:26%; --y:9%; --phase:0.66">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:8%; --x:4%; --y:52%; --phase:0.49">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:3.3%; --x:91%; --y:25%; --phase:0.915">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:5.3%; --x:79%; --y:87%; --phase:0.15">
         </div>
       </div>
     </section>
 
-  </div>
+    <ul class="benefits container" aria-label="Practice highlights">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg><div><h3>24 hour service</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><div><h3>8 years of experience</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-medical"></use></svg><div><h3>High quality care</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></li>
+    </ul>
+
+    <section id="about" class="about container split" aria-labelledby="about-title">
+      <div class="about-art orbit-scene" data-orbit>
+        <img class="about-portrait" src="static/images/about-doctor.webp" width="487" height="377" loading="lazy" alt="Doctor wearing a white coat and stethoscope">
+        <div class="orbit-track" aria-hidden="true">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:4.8%; --x:1%; --y:31%; --phase:0.917">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:3.5%; --x:61%; --y:0%; --phase:0.167">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:6.5%; --x:100%; --y:64%; --phase:0.463">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:11.6%; --x:27%; --y:100%; --phase:0.718">
+        </div>
+      </div>
+      <div class="copy">
+        <p class="eyebrow">About me</p>
+        <h2 id="about-title">A dedicated doctor with the core mission to help</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam proin nibh cursus at sed sagittis amet, sed. Tristique id nibh lobortis nunc elementum. Tellus quam mauris aenean turpis vulputate sodales nullam lobortis. Vulputate tortor tincidunt.</p>
+        <a class="button" href="#appointment" data-book><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an appointment</span></a>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="services-intro split">
+          <div class="copy">
+            <p class="eyebrow">Services</p>
+            <h2 id="services-title">Experienced in multiple medical practices</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Egestas egestas viverra turpis habitant eu sociis fermentum felis.</p>
+            <a class="button" href="#appointment" data-book><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an appointment</span></a>
+          </div>
+          <div class="services-art orbit-scene" data-orbit>
+            <svg class="orbit-rings" viewBox="0 0 660 660" fill="none" aria-hidden="true">
+              <g stroke="#00b79d" stroke-width="6.5" stroke-linecap="round">
+                <circle cx="330" cy="330" r="286" stroke-dasharray="24 24"/>
+                <circle cx="330" cy="330" r="226" stroke-dasharray="24 24"/>
+              </g>
+            </svg>
+            <img class="services-center" src="static/images/medical-practices.webp" width="350" height="350" loading="lazy" alt="An illustrated patient with an X-ray">
+            <div class="orbit-track" aria-hidden="true">
+              <img class="satellite " src="static/images/orbit-pills.webp" alt="" style="--size:23.8%; --x:15%; --y:21%; --phase:0.608">
+              <img class="satellite inner-orbit" src="static/images/orbit-dna.webp" alt="" style="--size:14.2%; --x:82%; --y:39%; --phase:0.95">
+              <img class="satellite " src="static/images/orbit-stethoscope.webp" alt="" style="--size:16.3%; --x:81%; --y:81%; --phase:0.125">
+              <img class="satellite " src="static/images/orbit-anatomy.webp" alt="" style="--size:26%; --x:28%; --y:90%; --phase:0.33">
+            </div>
+          </div>
+        </div>
+        <div class="service-grid">
+          <article class="service-card" id="service-general">
+            <img src="static/images/general.webp" width="200" height="200" loading="lazy" alt="">
+            <h3>General</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit aliquet. Tristique id nibh lobortis nunc.</p>
+            <a class="button" href="#appointment" data-book="General"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an Appointment</span></a>
+          </article>
+          <article class="service-card" id="service-pediatrics">
+            <img src="static/images/pediatrics.webp" width="200" height="200" loading="lazy" alt="">
+            <h3>Pediatrics</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit aliquet. Tristique id nibh lobortis nunc.</p>
+            <a class="button" href="#appointment" data-book="Pediatrics"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an Appointment</span></a>
+          </article>
+          <article class="service-card" id="service-nutritional">
+            <img src="static/images/nutritional.webp" width="200" height="200" loading="lazy" alt="">
+            <h3>Nutritional</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit aliquet. Tristique id nibh lobortis nunc.</p>
+            <a class="button" href="#appointment" data-book="Nutritional"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an Appointment</span></a>
+          </article>
+          <article class="service-card" id="service-cardiology">
+            <img src="static/images/cardiology.webp" width="200" height="200" loading="lazy" alt="">
+            <h3>Cardiology</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit aliquet. Tristique id nibh lobortis nunc.</p>
+            <a class="button" href="#appointment" data-book="Cardiology"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an Appointment</span></a>
+          </article>
+          <article class="service-card" id="service-ophthalmology">
+            <img src="static/images/ophthalmology.webp" width="200" height="200" loading="lazy" alt="">
+            <h3>Ophthalmology</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit aliquet. Tristique id nibh lobortis nunc.</p>
+            <a class="button" href="#appointment" data-book="Ophthalmology"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an Appointment</span></a>
+          </article>
+          <article class="service-card" id="service-orthopedics">
+            <img src="static/images/orthopedics.webp" width="200" height="200" loading="lazy" alt="">
+            <h3>Orthopedics</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit aliquet. Tristique id nibh lobortis nunc.</p>
+            <a class="button" href="#appointment" data-book="Orthopedics"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an Appointment</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="appointment container" id="appointment" aria-labelledby="appointment-title">
+      <p class="eyebrow">Book an appointment</p>
+      <div class="appointment-card">
+        <div class="decoration orbit-track" data-orbit aria-hidden="true">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:4.8%; --x:7%; --y:0%; --phase:0.014">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:1.1%; --x:90%; --y:0%; --phase:0.348">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:1.5%; --x:100%; --y:17%; --phase:0.408">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:4.3%; --x:92%; --y:100%; --phase:0.522">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:2.15%; --x:21%; --y:100%; --phase:0.791">
+          <img class="satellite " src="static/images/teal-cross.webp" alt="" style="--size:1.2%; --x:0%; --y:65%; --phase:0.924">
+        </div>
+        <h2 id="appointment-title">Schedule a virtual or presential appointment today</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Egestas egestas viverra turpis habitant eu sociis fermentum felis.</p>
+        <a class="button button-light" href="#appointment" data-book><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg><span>Book an appointment</span></a>
+      </div>
+      <noscript><p>Turn on JavaScript to open the appointment planner.</p></noscript>
+    </section>
+
+    <section class="practice container" id="practice" aria-labelledby="practice-title">
+      <p class="eyebrow">Why Dr. Matthew Anderson?</p>
+      <div class="video-frame">
+        <video id="practice-video" controls preload="none" playsinline width="1012" height="567" poster="static/images/consultation.webp" aria-label="A 15-second visual introduction to the practice">
+          <source src="static/media/practice-intro.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="static/media/intro-en.vtt">
+          <a href="static/media/practice-intro.mp4">Watch the practice introduction</a>
+        </video>
+        <button class="video-play" type="button" aria-label="Play the practice introduction" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg></button>
+      </div>
+      <h2 id="practice-title">A dedicated doctor with the core mission to help</h2>
+      <p class="practice-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam proin nibh cursus at sed sagittis amet, sed. Tristique id nibh lobortis nunc elementum. Tellus quam mauris aenean turpis vulputate sodales nullam lobortis.</p>
+      <ul class="practice-highlights">
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg><span>+15 years of experience</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Urgent 24 hour service</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-medical"></use></svg><span>High quality care</span></li>
+      </ul>
+    </section>
+
+    <section class="testimonials" id="testimonials" aria-labelledby="reviews-title">
+      <div class="container">
+        <h2 id="reviews-title">What our great customers say about Dr. Matthew Anderson</h2>
+        <p class="reviews-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+        <div class="review-carousel" role="region" aria-label="Patient reviews" aria-roledescription="carousel">
+          <button type="button" class="review-prev arrow-button" aria-label="Previous reviews" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-left"></use></svg></button>
+          <div class="review-grid">
+            <figure class="review-card">
+              <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</blockquote>
+              <figcaption>
+                <img src="static/images/reviewer-1.png" width="48" height="48" loading="lazy" alt="">
+                <span><strong>Samy White</strong><small>Cardiology Patient</small></span>
+              </figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</blockquote>
+              <figcaption>
+                <img src="static/images/reviewer-2.png" width="48" height="48" loading="lazy" alt="">
+                <span><strong>Arthur Northon</strong><small>Nutrition Patient</small></span>
+              </figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</blockquote>
+              <figcaption>
+                <img src="static/images/reviewer-3.png" width="48" height="48" loading="lazy" alt="">
+                <span><strong>Kevin Smith</strong><small>Orthopedics Patient</small></span>
+              </figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</blockquote>
+              <figcaption>
+                <img src="static/images/reviewer-4.png" width="48" height="48" loading="lazy" alt="">
+                <span><strong>Amanda Jackson</strong><small>Ophthalmology Patient</small></span>
+              </figcaption>
+            </figure>
+          </div>
+          <button type="button" class="review-next arrow-button" aria-label="Next reviews" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-right"></use></svg></button>
+          <span class="visually-hidden" id="review-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="Doctor+ home"><span class="brand-word">Doctor</span><span class="footer-plus" aria-hidden="true">+</span></a>
+          <address>8 W. South St. Buford, GA 30518<br>5 Briarwood Lane, Vienna, VA 22180 RER</address>
+          <div class="footer-icons">
+            <a href="#practice" aria-label="Watch the practice introduction"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-video"></use></svg></a>
+            <button type="button" data-share="facebook" aria-label="Share on Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-facebook"></use></svg></button>
+            <button type="button" data-share="whatsapp" aria-label="Share on WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg></button>
+          </div>
+          <p class="share-status" role="status"></p>
+        </div>
+        <nav aria-label="Company information">
+          <h3>Company Info</h3>
+          <a href="#about">About</a><a href="#services">Services</a><a href="#practice">Blog</a>
+        </nav>
+        <nav aria-label="Booking">
+          <h3>Book Now</h3>
+          <a href="#appointment" data-book>Appointment</a>
+        </nav>
+        <nav aria-label="Contact details">
+          <h3>Contact</h3>
+          <a href="tel:+1123456789">+1123456789</a>
+          <a href="mailto:remmcal@mail.com">remmcal@mail.com</a>
+          <a href="tel:+112345678">Phone: +112345678</a>
+        </nav>
+      </div>
+      <p class="copyright">© Doctor all rights 2023 – Designed by remmcal</p>
+    </div>
+  </footer>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-content">
+      <button class="dialog-close arrow-button" type="button" aria-label="Close appointment planner"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg></button>
+      <h2 id="booking-title">Plan your appointment</h2>
+      <p class="dialog-intro">This demo creates a personal calendar reminder. It does not send a booking to a clinic.</p>
+      <form id="booking-form">
+        <label>Medical practice
+          <select name="service">
+            <option>General</option>
+            <option>Pediatrics</option>
+            <option>Nutritional</option>
+            <option>Cardiology</option>
+            <option>Ophthalmology</option>
+            <option>Orthopedics</option>
+          </select>
+        </label>
+        <label>Visit type
+          <select name="format"><option>In person</option><option>Virtual</option></select>
+        </label>
+        <div class="form-row">
+          <label>Preferred date<input type="date" name="date" required></label>
+          <label>Local time<input type="time" name="time" required></label>
+        </div>
+        <button type="submit" class="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg><span>Download reminder</span></button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>
